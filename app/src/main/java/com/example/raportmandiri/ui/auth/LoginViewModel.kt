@@ -2,8 +2,10 @@ package com.example.raportmandiri.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.raportmandiri.R
 import com.example.raportmandiri.data.repository.AuthRepository
 import com.example.raportmandiri.data.repository.FakeAuthRepository
+import com.example.raportmandiri.util.UiText
 import com.example.raportmandiri.util.Validators
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,10 +16,10 @@ import kotlinx.coroutines.launch
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
-    val emailError: String? = null,
-    val passwordError: String? = null,
+    val emailError: UiText? = null,
+    val passwordError: UiText? = null,
     val isLoading: Boolean = false,
-    val errorMessage: String? = null,
+    val errorMessage: UiText? = null,
     val isSuccess: Boolean = false
 )
 
@@ -50,7 +52,8 @@ class LoginViewModel(
                 .onSuccess { _state.update { it.copy(isLoading = false, isSuccess = true) } }
                 .onFailure { e ->
                     _state.update {
-                        it.copy(isLoading = false, errorMessage = e.message ?: "Gagal masuk. Coba lagi.")
+                        it.copy(isLoading = false, errorMessage = e.message?.let { msg -> UiText.Dynamic(msg) }
+                            ?: UiText.Res(R.string.login_failed_default))
                     }
                 }
         }
