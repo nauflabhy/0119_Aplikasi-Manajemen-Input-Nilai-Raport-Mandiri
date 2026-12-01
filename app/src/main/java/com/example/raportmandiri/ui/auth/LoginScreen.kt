@@ -23,11 +23,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.raportmandiri.R
 import com.example.raportmandiri.ui.components.AppTextField
 import com.example.raportmandiri.ui.components.AuthHeader
 import com.example.raportmandiri.ui.components.FormSheet
@@ -42,11 +45,14 @@ fun LoginScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    val spacingSmall = dimensionResource(R.dimen.spacing_small)
+    val spacingMedium = dimensionResource(R.dimen.spacing_medium)
 
     LaunchedEffect(state.isSuccess) { if (state.isSuccess) onLoginSuccess() }
     LaunchedEffect(state.errorMessage) {
         state.errorMessage?.let {
-            snackbar.showSnackbar(it)
+            snackbar.showSnackbar(it.asString(context))
             viewModel.onErrorShown()
         }
     }
@@ -63,38 +69,47 @@ fun LoginScreen(
                 .imePadding()
         ) {
             AuthHeader(
-                title = "Raport Mandiri",
-                subtitle = "Masuk untuk melihat dan mengelola nilai raport."
+                title = stringResource(R.string.login_title),
+                subtitle = stringResource(R.string.login_subtitle)
             )
             FormSheet {
                 AppTextField(
                     value = state.email,
                     onValueChange = viewModel::onEmailChange,
-                    label = "Email",
-                    error = state.emailError,
+                    label = stringResource(R.string.label_email),
+                    error = state.emailError?.asString(),
                     keyboardType = KeyboardType.Email,
                     enabled = !state.isLoading
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(spacingSmall))
                 PasswordTextField(
                     value = state.password,
                     onValueChange = viewModel::onPasswordChange,
-                    label = "Password",
-                    error = state.passwordError,
+                    label = stringResource(R.string.label_password),
+                    error = state.passwordError?.asString(),
                     imeAction = ImeAction.Done,
                     onDone = viewModel::login,
                     enabled = !state.isLoading
                 )
-                Spacer(Modifier.height(16.dp))
-                PrimaryButton(text = "Masuk", onClick = viewModel::login, isLoading = state.isLoading)
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(spacingMedium))
+                PrimaryButton(
+                    text = stringResource(R.string.action_login),
+                    onClick = viewModel::login,
+                    isLoading = state.isLoading
+                )
+                Spacer(Modifier.height(spacingSmall))
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Belum punya akun?", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = onNavigateToRegister, enabled = !state.isLoading) { Text("Daftar") }
+                    Text(
+                        stringResource(R.string.login_no_account),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextButton(onClick = onNavigateToRegister, enabled = !state.isLoading) {
+                        Text(stringResource(R.string.action_register))
+                    }
                 }
             }
         }
