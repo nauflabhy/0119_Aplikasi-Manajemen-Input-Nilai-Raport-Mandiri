@@ -13,6 +13,7 @@ interface AuthRepository {
     suspend fun login(email: String, password: String): Result<AuthUser>
     suspend fun register(
         type: AccountType,
+        name: String,
         identityNumber: String,
         email: String,
         password: String
@@ -29,6 +30,7 @@ class FakeAuthRepository : AuthRepository {
 
     override suspend fun register(
         type: AccountType,
+        name: String,
         identityNumber: String,
         email: String,
         password: String
