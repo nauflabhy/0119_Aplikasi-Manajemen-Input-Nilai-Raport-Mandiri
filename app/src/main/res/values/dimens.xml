@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Jarak -->
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+
+    <!-- Header dan lembar form auth -->
+    <dimen name="auth_header_padding_top">40dp</dimen>
+    <dimen name="form_sheet_overlap">28dp</dimen>
+    <dimen name="form_sheet_padding_top">28dp</dimen>
+    <dimen name="accent_bar_width">40dp</dimen>
+    <dimen name="accent_bar_height">4dp</dimen>
+    <dimen name="accent_bar_corner">2dp</dimen>
+
+    <!-- Komponen -->
+    <dimen name="corner_radius_input">12dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="progress_size">22dp</dimen>
+    <dimen name="progress_stroke">2.5dp</dimen>
+</resources>
