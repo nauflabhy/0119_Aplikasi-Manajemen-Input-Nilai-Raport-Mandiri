@@ -34,33 +34,42 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
-
-private val SheetOverlap = 28.dp
+import com.example.raportmandiri.R
 
 /** Header hijau papan tulis dengan garis kuning kecil sebagai satu-satunya aksen. */
 @Composable
 fun AuthHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
+    val spacingLarge = dimensionResource(R.dimen.spacing_large)
     Column(
         modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.primary)
             .windowInsetsPadding(WindowInsets.statusBars)
-            .padding(start = 24.dp, end = 24.dp, top = 40.dp, bottom = 24.dp + SheetOverlap)
+            .padding(
+                start = spacingLarge,
+                end = spacingLarge,
+                top = dimensionResource(R.dimen.auth_header_padding_top),
+                bottom = spacingLarge + dimensionResource(R.dimen.form_sheet_overlap)
+            )
     ) {
         Box(
             Modifier
-                .width(40.dp)
-                .height(4.dp)
-                .background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(2.dp))
+                .width(dimensionResource(R.dimen.accent_bar_width))
+                .height(dimensionResource(R.dimen.accent_bar_height))
+                .background(
+                    MaterialTheme.colorScheme.secondary,
+                    RoundedCornerShape(dimensionResource(R.dimen.accent_bar_corner))
+                )
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_medium)))
         Text(title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimary)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
         Text(
             subtitle,
             style = MaterialTheme.typography.bodyLarge,
@@ -72,17 +81,24 @@ fun AuthHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
 /** Lembar form putih yang sedikit menimpa header. */
 @Composable
 fun FormSheet(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val sheetOverlap = dimensionResource(R.dimen.form_sheet_overlap)
+    val spacingLarge = dimensionResource(R.dimen.spacing_large)
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .offset(y = -SheetOverlap),
-        shape = RoundedCornerShape(topStart = SheetOverlap, topEnd = SheetOverlap),
+            .offset(y = -sheetOverlap),
+        shape = RoundedCornerShape(topStart = sheetOverlap, topEnd = sheetOverlap),
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
             Modifier
                 .navigationBarsPadding()
-                .padding(start = 24.dp, end = 24.dp, top = 28.dp, bottom = 16.dp)
+                .padding(
+                    start = spacingLarge,
+                    end = spacingLarge,
+                    top = dimensionResource(R.dimen.form_sheet_padding_top),
+                    bottom = dimensionResource(R.dimen.spacing_medium)
+                )
         ) { content() }
     }
 }
@@ -115,7 +131,7 @@ fun AppTextField(
         keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
         visualTransformation = visualTransformation,
         trailingIcon = trailingIcon,
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_input))
     )
 }
 
@@ -148,7 +164,9 @@ fun PasswordTextField(
             IconButton(onClick = { visible = !visible }) {
                 Icon(
                     imageVector = if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                    contentDescription = if (visible) "Sembunyikan password" else "Tampilkan password"
+                    contentDescription = stringResource(
+                        if (visible) R.string.cd_hide_password else R.string.cd_show_password
+                    )
                 )
             }
         }
@@ -167,13 +185,13 @@ fun PrimaryButton(
         enabled = !isLoading,
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp),
-        shape = RoundedCornerShape(12.dp)
+            .height(dimensionResource(R.dimen.button_height)),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_input))
     ) {
         if (isLoading) {
             CircularProgressIndicator(
-                modifier = Modifier.size(22.dp),
-                strokeWidth = 2.5.dp,
+                modifier = Modifier.size(dimensionResource(R.dimen.progress_size)),
+                strokeWidth = dimensionResource(R.dimen.progress_stroke),
                 color = MaterialTheme.colorScheme.onPrimary
             )
         } else {
