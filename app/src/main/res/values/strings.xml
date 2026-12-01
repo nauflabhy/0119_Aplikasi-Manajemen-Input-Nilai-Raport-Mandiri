@@ -1,3 +1,52 @@
 <resources>
     <string name="app_name">RaportMandiri</string>
+
+    <!-- Umum -->
+    <string name="action_login">Masuk</string>
+    <string name="action_register">Daftar</string>
+    <string name="action_logout">Keluar</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_confirm_password">Konfirmasi password</string>
+    <string name="label_full_name">Nama lengkap</string>
+
+    <!-- Login -->
+    <string name="login_title">Raport Mandiri</string>
+    <string name="login_subtitle">Masuk untuk melihat dan mengelola nilai raport.</string>
+    <string name="login_no_account">Belum punya akun?</string>
+    <string name="login_failed_default">Gagal masuk. Coba lagi.</string>
+
+    <!-- Register -->
+    <string name="register_title">Buat akun</string>
+    <string name="register_subtitle">Gunakan NIS atau NIP yang sudah didaftarkan sekolah.</string>
+    <string name="register_as">Daftar sebagai</string>
+    <string name="register_have_account">Sudah punya akun?</string>
+    <string name="register_password_hint">Minimal 8 karakter, gabungan huruf dan angka</string>
+    <string name="register_success">Akun berhasil dibuat. Silakan masuk.</string>
+    <string name="register_failed_default">Gagal mendaftar. Coba lagi.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_placeholder">Login berhasil. Halaman ini akan diganti sesuai peran pengguna.</string>
+
+    <!-- Aksesibilitas -->
+    <string name="cd_hide_password">Sembunyikan password</string>
+    <string name="cd_show_password">Tampilkan password</string>
+
+    <!-- Validasi -->
+    <string name="error_name_required">Nama wajib diisi</string>
+    <string name="error_name_min_length">Nama minimal 3 karakter</string>
+    <string name="error_name_max_length">Nama maksimal 100 karakter</string>
+    <string name="error_name_invalid">Nama hanya boleh berisi huruf, spasi, titik, apostrof, dan strip</string>
+    <string name="error_email_required">Email wajib diisi</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_password_required">Password wajib diisi</string>
+    <string name="error_password_min_length">Password minimal 8 karakter</string>
+    <string name="error_password_letter_digit">Password harus mengandung huruf dan angka</string>
+    <string name="error_confirm_required">Konfirmasi password wajib diisi</string>
+    <string name="error_confirm_mismatch">Konfirmasi password tidak sama</string>
+    <!-- %1$s = NIS/NIP, %2$d = jumlah digit maksimal -->
+    <string name="error_identity_required">%1$s wajib diisi</string>
+    <string name="error_identity_digits_only">%1$s hanya boleh berisi angka</string>
+    <string name="error_identity_length">%1$s harus 5 sampai %2$d digit</string>
 </resources>
