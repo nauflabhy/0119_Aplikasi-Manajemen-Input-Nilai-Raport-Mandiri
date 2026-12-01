@@ -11,19 +11,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import com.example.raportmandiri.R
 
 @Composable
 fun DashboardScreen(onLogout: () -> Unit) {
     Scaffold { padding ->
         Column(
-            Modifier.fillMaxSize().padding(padding).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(dimensionResource(R.dimen.spacing_large)),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.spacing_medium),
+                Alignment.CenterVertically
+            ),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Dashboard", style = MaterialTheme.typography.headlineMedium)
-            Text("Login berhasil. Halaman ini akan diganti sesuai peran pengguna.")
-            Button(onClick = onLogout) { Text("Keluar") }
+            Text(stringResource(R.string.dashboard_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.dashboard_placeholder))
+            Button(onClick = onLogout) { Text(stringResource(R.string.action_logout)) }
         }
     }
 }
