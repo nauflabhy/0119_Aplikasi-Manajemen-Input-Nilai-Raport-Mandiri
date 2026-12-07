@@ -119,13 +119,18 @@ fun RegisterScreen(
                 if (state.accountType == AccountType.SISWA) {
                     Spacer(Modifier.height(spacingSmall))
                     AppDropdownField(
-                        value = state.kelas,
-                        onValueChange = viewModel::onKelasChange,
+                        value = state.selectedKelas?.nama.orEmpty(),
+                        onValueChange = viewModel::onKelasSelected,
                         label = stringResource(R.string.label_kelas),
-                        options = listOf("X", "XI", "XII"),
+                        options = state.kelasOptions.map { it.nama },
                         error = state.kelasError?.asString(),
-                        enabled = !state.isLoading
+                        enabled = !state.isLoading && !state.isKelasLoading
                     )
+                    if (state.kelasOptions.isEmpty() && !state.isKelasLoading) {
+                        TextButton(onClick = viewModel::loadKelas) {
+                            Text(stringResource(R.string.action_reload_kelas))
+                        }
+                    }
                 }
                 Spacer(Modifier.height(spacingSmall))
                 AppTextField(
