@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.raportmandiri.R
 import com.example.raportmandiri.data.repository.AuthRepository
-import com.example.raportmandiri.data.repository.FakeAuthRepository
+import com.example.raportmandiri.data.repository.RemoteAuthRepository
 import com.example.raportmandiri.util.UiText
 import com.example.raportmandiri.util.Validators
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,8 +24,7 @@ data class LoginUiState(
 )
 
 class LoginViewModel(
-    // Minggu 3: ganti dengan repository Retrofit (lewat factory atau DI)
-    private val repository: AuthRepository = FakeAuthRepository()
+    private val repository: AuthRepository = RemoteAuthRepository()
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(LoginUiState())
