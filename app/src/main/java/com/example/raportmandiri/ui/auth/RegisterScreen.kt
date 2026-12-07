@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.raportmandiri.R
 import com.example.raportmandiri.data.repository.AccountType
+import com.example.raportmandiri.ui.components.AppDropdownField
 import com.example.raportmandiri.ui.components.AppTextField
 import com.example.raportmandiri.ui.components.AuthHeader
 import com.example.raportmandiri.ui.components.FormSheet
@@ -115,6 +116,17 @@ fun RegisterScreen(
                     keyboardType = KeyboardType.Number,
                     enabled = !state.isLoading
                 )
+                if (state.accountType == AccountType.SISWA) {
+                    Spacer(Modifier.height(spacingSmall))
+                    AppDropdownField(
+                        value = state.kelas,
+                        onValueChange = viewModel::onKelasChange,
+                        label = stringResource(R.string.label_kelas),
+                        options = listOf("X", "XI", "XII"),
+                        error = state.kelasError?.asString(),
+                        enabled = !state.isLoading
+                    )
+                }
                 Spacer(Modifier.height(spacingSmall))
                 AppTextField(
                     value = state.email,
