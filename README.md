@@ -39,10 +39,8 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Navigation Compose (rute Login, Register, Dashboard)
   - [x] UI Login dan Register beserta validasi form
   - [x] `LoginViewModel` dan `RegisterViewModel` (state dengan StateFlow)
-  - [ ] Membuat `schema.sql` dan `seed.sql` dari ERD ⏳
-  - [ ] Setup backend (Node.js + Express + MySQL) ⏳
-  - [ ] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳
-  - [ ] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳
+  - [x] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳
+  - [x] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳
 
 ### Fase 3:     
 - [ ] **Minggu 11: Penyempurnaan Form Autentikasi & Resource UI** 🔄 *(sedang dikerjakan)*
@@ -51,14 +49,25 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Memindahkan seluruh teks UI ke `strings.xml` dan seluruh ukuran/jarak ke `dimens.xml`
   - [x] Membuat `UiText` agar `ViewModel` dapat mengirim pesan dari `strings.xml` tanpa bergantung pada `Context`
   - [x] Menyesuaikan `Validators`, `LoginViewModel`, dan `RegisterViewModel` agar memakai `UiText` untuk pesan error
-  - [ ] Membuat `schema.sql` dan `seed.sql` dari ERD ⏳ *(lanjutan Minggu 10)*
-  - [ ] Setup backend (Node.js + Express + MySQL) ⏳ *(lanjutan Minggu 10)*
-  - [ ] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳ *(lanjutan Minggu 10)*
-  - [ ] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳ *(lanjutan Minggu 10)*
+  - [x] Setup backend (Node.js + Express + MySQL) ⏳ *(lanjutan Minggu 10)*
+  - [x] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳ *(lanjutan Minggu 10)*
+  - [x] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳ *(lanjutan Minggu 10)*
      
   ### Fase 4:     
 - [ ] **Minggu 12: 
-  - [x] Menambahkan input **Kelas** pada halaman Register untuk siswa dengan menggunakan dropdown
+  - [x] Menambahkan input Kelas pada halaman Register untuk siswa dengan menggunakan dropdown
+  - [x] Setup backend (Node.js + Express + Sequelize + MySQL) dengan struktur `controllers`, `services`, `routes`, `validations`, dan `middlewares`
+  - [x] Endpoint `register` (Guru dan Siswa), `login`, `refresh` (rotasi token), dan `logout` dengan JWT access token + refresh token
+  - [x] Keamanan autentikasi: hash password bcrypt, pesan login generik, akun terkunci 15 menit setelah 5x gagal, validasi input per kolom
+  - [x] Otorisasi berbasis peran (Guru/Siswa) di sisi server
+  - [x] Endpoint dasbor: daftar semester, kelas, siswa per kelas (dengan pencarian nama/NIS), dan mata pelajaran per siswa
+  - [x] Endpoint input nilai: hitung Total (bobot Tugas 30%, UTS 30%, UAS 40%), CRUD nilai, validasi nilai 0-100
+  - [x] Endpoint raport Siswa dan data cetak PDF
+  - [x] Integrasi Retrofit di Android: `RetrofitClient`, `ApiService`, DTO, dan `RemoteAuthRepository`
+  - [x] Registrasi Guru dan Siswa tersambung ke backend; data tersimpan di tabel `guru` dan `siswa`, dengan pesan error per kolom dari server
+  - [x] Login tersambung ke backend
+  - [ ] Penyimpanan token di DataStore ⏳
+  - [ ] Refresh token otomatis dan logout di aplikasi ⏳
+  - [ ] Dasbor berdasarkan peran (Guru/Siswa) ⏳
+  - [ ] Menyesuaikan backend dengan SRS bagian 3.5 (CRUDS Semester, Kelas, Siswa, dan Mata Pelajaran) ⏳
      
-> **Catatan:** Login dan Register masih memakai data uji (*fake repository*) dan belum
-> tersambung ke server. Kolom `name` yang baru ditambahkan di form Register akan
