@@ -3,9 +3,11 @@ package com.example.raportmandiri.ui.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.raportmandiri.R
+import com.example.raportmandiri.data.remote.KelasDto
 import com.example.raportmandiri.data.repository.AccountType
+import com.example.raportmandiri.data.repository.ApiException
 import com.example.raportmandiri.data.repository.AuthRepository
-import com.example.raportmandiri.data.repository.FakeAuthRepository
+import com.example.raportmandiri.data.repository.RemoteAuthRepository
 import com.example.raportmandiri.util.UiText
 import com.example.raportmandiri.util.Validators
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +20,9 @@ data class RegisterUiState(
     val accountType: AccountType = AccountType.SISWA,
     val name: String = "",
     val identity: String = "",
-    val kelas: String = "",
+    val kelasOptions: List<KelasDto> = emptyList(),
+    val selectedKelas: KelasDto? = null,
+    val isKelasLoading: Boolean = false,
     val email: String = "",
     val password: String = "",
     val confirmPassword: String = "",
@@ -34,17 +38,43 @@ data class RegisterUiState(
 )
 
 class RegisterViewModel(
-    private val repository: AuthRepository = FakeAuthRepository()
+    private val repository: AuthRepository = RemoteAuthRepository()
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(RegisterUiState())
     val state: StateFlow<RegisterUiState> = _state.asStateFlow()
 
-    fun onAccountTypeChange(type: AccountType) =
-        _state.update { it.copy(accountType = type, identity = "", identityError = null, kelas = "", kelasError = null) }
+    init {
+        loadKelas()
+    }
+
+    fun loadKelas() {
+        viewModelScope.launch {
+            _state.update { it.copy(isKelasLoading = true) }
+            repository.getKelas()
+                .onSuccess { list ->
+                    _state.update { it.copy(isKelasLoading = false, kelasOptions = list) }
+                }
+                .onFailure { e ->
+                    _state.update {
+                        it.copy(
+                            isKelasLoading = false,
+                            errorMessage = e.message?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Res(R.string.register_kelas_load_failed)
+                        )
+                    }
+                }
+        }
+    }
+
+    fun onAccountTypeChange(type: AccountType) = _state.update {
+        it.copy(accountType = type, identity = "", identityError = null, selectedKelas = null, kelasError = null)
+    }
     fun onNameChange(v: String) = _state.update { it.copy(name = v, nameError = null) }
     fun onIdentityChange(v: String) = _state.update { it.copy(identity = v.filter(Char::isDigit), identityError = null) }
-    fun onKelasChange(v: String) = _state.update { it.copy(kelas = v, kelasError = null) }
+    fun onKelasSelected(nama: String) = _state.update { st ->
+        st.copy(selectedKelas = st.kelasOptions.firstOrNull { it.nama == nama }, kelasError = null)
+    }
     fun onEmailChange(v: String) = _state.update { it.copy(email = v, emailError = null) }
     fun onPasswordChange(v: String) = _state.update { it.copy(password = v, passwordError = null, confirmError = null) }
     fun onConfirmChange(v: String) = _state.update { it.copy(confirmPassword = v, confirmError = null) }
@@ -56,7 +86,7 @@ class RegisterViewModel(
 
         val nameError = Validators.name(s.name.trim())
         val identityError = Validators.identity(s.accountType, s.identity)
-        val kelasError = Validators.kelas(s.accountType, s.kelas)
+        val kelasError = Validators.kelas(s.accountType, s.selectedKelas?.nama.orEmpty())
         val emailError = Validators.email(s.email.trim())
         val passwordError = Validators.newPassword(s.password)
         val confirmError = Validators.confirmPassword(s.password, s.confirmPassword)
@@ -76,13 +106,29 @@ class RegisterViewModel(
 
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
-            val selectedKelas = if (s.accountType == AccountType.SISWA) s.kelas else null
-            repository.register(s.accountType, s.name.trim(), s.identity, s.email.trim(), s.password, selectedKelas)
+            val kelasId = if (s.accountType == AccountType.SISWA) s.selectedKelas?.id else null
+            repository.register(s.accountType, s.name.trim(), s.identity, s.email.trim(), s.password, kelasId)
                 .onSuccess { _state.update { it.copy(isLoading = false, isSuccess = true) } }
                 .onFailure { e ->
-                    _state.update {
-                        it.copy(isLoading = false, errorMessage = e.message?.let { msg -> UiText.Dynamic(msg) }
-                            ?: UiText.Res(R.string.register_failed_default))
+                    // Pesan per kolom dari server (mis. "Email sudah digunakan")
+                    val fe = (e as? ApiException)?.fieldErrors.orEmpty()
+                    fun field(vararg keys: String): UiText? =
+                        keys.firstNotNullOfOrNull { fe[it] }?.let { msg -> UiText.Dynamic(msg) }
+
+                    _state.update { st ->
+                        st.copy(
+                            isLoading = false,
+                            nameError = field("nama") ?: st.nameError,
+                            identityError = field("nip", "nis") ?: st.identityError,
+                            kelasError = field("kelasId") ?: st.kelasError,
+                            emailError = field("email") ?: st.emailError,
+                            passwordError = field("password") ?: st.passwordError,
+                            // Snackbar hanya bila tidak ada pesan per kolom
+                            errorMessage = if (fe.isEmpty()) {
+                                e.message?.let { msg -> UiText.Dynamic(msg) }
+                                    ?: UiText.Res(R.string.register_failed_default)
+                            } else null
+                        )
                     }
                 }
         }
