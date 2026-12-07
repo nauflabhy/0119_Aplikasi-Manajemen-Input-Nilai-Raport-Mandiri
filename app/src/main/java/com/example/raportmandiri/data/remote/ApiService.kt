@@ -13,4 +13,7 @@ interface ApiService {
 
     @POST("auth/register")
     suspend fun register(@Body body: RegisterRequest): ApiResponse<Any>
+
+    @POST("auth/login")
+    suspend fun login(@Body body: LoginRequest): ApiResponse<LoginData>
 }
