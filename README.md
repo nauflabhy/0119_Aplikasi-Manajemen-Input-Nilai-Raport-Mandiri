@@ -44,5 +44,17 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [ ] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳
   - [ ] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳
 
-> **Catatan:** Login dan Register saat ini masih memakai data uji (*fake repository*),
-> belum tersambung ke server. Integrasi ke backend dikerjakan setelah endpoint autentikasi selesai.
+### Fase 3:     
+- [ ] **Minggu 11: Penyempurnaan Form Autentikasi & Resource UI** 🔄 *(sedang dikerjakan)*
+  - [x] Menambahkan input **Nama Lengkap** pada halaman Register beserta validasi (wajib diisi, 3–100 karakter, hanya huruf, spasi, titik, apostrof, dan strip)
+  - [x] Memperluas kontrak `AuthRepository.register()` dengan parameter `name`
+  - [x] Memindahkan seluruh teks UI ke `strings.xml` dan seluruh ukuran/jarak ke `dimens.xml`
+  - [x] Membuat `UiText` agar `ViewModel` dapat mengirim pesan dari `strings.xml` tanpa bergantung pada `Context`
+  - [x] Menyesuaikan `Validators`, `LoginViewModel`, dan `RegisterViewModel` agar memakai `UiText` untuk pesan error
+  - [ ] Membuat `schema.sql` dan `seed.sql` dari ERD ⏳ *(lanjutan Minggu 10)*
+  - [ ] Setup backend (Node.js + Express + MySQL) ⏳ *(lanjutan Minggu 10)*
+  - [ ] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳ *(lanjutan Minggu 10)*
+  - [ ] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳ *(lanjutan Minggu 10)*
+
+> **Catatan:** Login dan Register masih memakai data uji (*fake repository*) dan belum
+> tersambung ke server. Kolom `name` yang baru ditambahkan di form Register akan
