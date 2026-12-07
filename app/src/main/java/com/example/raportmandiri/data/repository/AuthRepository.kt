@@ -1,6 +1,6 @@
 package com.example.raportmandiri.data.repository
 
-import com.example.raportmandiri.data.remote.dto.KelasDto
+import com.example.raportmandiri.data.remote.KelasDto
 import kotlinx.coroutines.delay
 
 enum class AccountType(val label: String, val idLabel: String) {
