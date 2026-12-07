@@ -19,7 +19,9 @@
 
     <!-- Register -->
     <string name="register_title">Buat akun</string>
-    <string name="register_subtitle">Gunakan NIS atau NIP yang sudah didaftarkan sekolah.</string>
+    <string name="register_subtitle">Isi data diri Anda untuk membuat akun.</string>
+    <string name="register_kelas_load_failed">Gagal memuat daftar kelas</string>
+    <string name="action_reload_kelas">Muat ulang kelas</string>
     <string name="register_as">Daftar sebagai</string>
     <string name="register_have_account">Sudah punya akun?</string>
     <string name="register_password_hint">Minimal 8 karakter, gabungan huruf dan angka</string>
