@@ -55,6 +55,10 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [ ] Setup backend (Node.js + Express + MySQL) ⏳ *(lanjutan Minggu 10)*
   - [ ] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳ *(lanjutan Minggu 10)*
   - [ ] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳ *(lanjutan Minggu 10)*
-
+     
+  ### Fase 4:     
+- [ ] **Minggu 12: 
+  - [x] Menambahkan input **Kelas** pada halaman Register untuk siswa dengan menggunakan dropdown
+     
 > **Catatan:** Login dan Register masih memakai data uji (*fake repository*) dan belum
 > tersambung ke server. Kolom `name` yang baru ditambahkan di form Register akan
