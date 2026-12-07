@@ -1,22 +1,26 @@
 package com.example.raportmandiri.data.repository
 
-import com.example.raportmandiri.data.remote.ApiService
-import com.example.raportmandiri.data.remote.RetrofitClient
 import com.example.raportmandiri.data.remote.ApiError
+import com.example.raportmandiri.data.remote.ApiService
 import com.example.raportmandiri.data.remote.KelasDto
+import com.example.raportmandiri.data.remote.LoginRequest
 import com.example.raportmandiri.data.remote.RegisterRequest
+import com.example.raportmandiri.data.remote.RetrofitClient
 import com.google.gson.Gson
 import java.io.IOException
 import retrofit2.HttpException
 
 class RemoteAuthRepository(
-    private val api: ApiService = RetrofitClient.api,
-    // Login belum disambungkan ke backend; sementara tetap memakai Fake
-    private val loginDelegate: AuthRepository = FakeAuthRepository()
+    private val api: ApiService = RetrofitClient.api
 ) : AuthRepository {
 
     override suspend fun login(email: String, password: String): Result<AuthUser> =
-        loginDelegate.login(email, password)
+        safeCall {
+            val data = api.login(LoginRequest(email, password)).data
+                ?: throw IOException("Respons server kosong")
+            // TODO langkah berikutnya: simpan data.accessToken & data.refreshToken ke DataStore
+            AuthUser(id = data.user.id, name = data.user.nama, role = data.user.role)
+        }
 
     override suspend fun getKelas(): Result<List<KelasDto>> =
         safeCall { api.getKelas().data.orEmpty() }
