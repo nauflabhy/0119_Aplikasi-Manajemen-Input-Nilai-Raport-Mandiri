@@ -48,4 +48,9 @@ object Validators {
             else -> null
         }
     }
+
+    fun kelas(type: AccountType, value: String): UiText? = when {
+        type == AccountType.SISWA && value.isBlank() -> UiText.Res(R.string.error_kelas_required)
+        else -> null
+    }
 }
