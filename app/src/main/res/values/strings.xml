@@ -9,6 +9,7 @@
     <string name="label_password">Password</string>
     <string name="label_confirm_password">Konfirmasi password</string>
     <string name="label_full_name">Nama lengkap</string>
+    <string name="label_kelas">Kelas</string>
 
     <!-- Login -->
     <string name="login_title">Raport Mandiri</string>
@@ -49,4 +50,5 @@
     <string name="error_identity_required">%1$s wajib diisi</string>
     <string name="error_identity_digits_only">%1$s hanya boleh berisi angka</string>
     <string name="error_identity_length">%1$s harus 5 sampai %2$d digit</string>
+    <string name="error_kelas_required">Kelas wajib dipilih</string>
 </resources>
