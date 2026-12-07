@@ -28,3 +28,26 @@ data class KelasDto(
     val nama: String,
     val tahunAjaran: String
 )
+
+data class LoginRequest(
+    val email: String,
+    val password: String
+)
+
+data class LoginData(
+    val user: UserDto,
+    val accessToken: String,
+    val refreshToken: String,
+    val expiresIn: Int,
+    val sessionIdleTimeoutMinutes: Int
+)
+
+data class UserDto(
+    val id: Int,
+    val role: String,       // "guru" atau "siswa"
+    val email: String,
+    val nama: String,
+    val nip: String? = null,
+    val nis: String? = null,
+    val kelas: KelasDto? = null
+)
