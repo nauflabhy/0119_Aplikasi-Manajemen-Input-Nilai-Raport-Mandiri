@@ -14,11 +14,15 @@ interface ApiService {
     @GET("kelas")
     suspend fun getDaftarKelas(): ApiResponse<List<KelasDto>>
 
+    @GET("semester")
+    suspend fun getSemester(): ApiResponse<List<com.google.gson.JsonObject>>
+
     @GET("kelas/{kelasId}/siswa")
     suspend fun getSiswa(
         @Path("kelasId") kelasId: Int,
+        @Query("semesterId") semesterId: Int,
         @Query("search") search: String?
-    ): ApiResponse<List<SiswaDto>>
+    ): ApiResponse<com.google.gson.JsonElement>
 
     @GET("auth/kelas")
     suspend fun getKelas(): ApiResponse<List<KelasDto>>

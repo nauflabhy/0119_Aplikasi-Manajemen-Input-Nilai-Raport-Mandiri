@@ -27,6 +27,15 @@ fun SiswaScreen(onBack: () -> Unit, viewModel: SiswaViewModel = viewModel()) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
             Text(stringResource(R.string.siswa_title), style = MaterialTheme.typography.headlineMedium)
             LazyRow(horizontalArrangement = Arrangement.spacedBy(pad)) {
+                items(state.semester, key = { it.id }) { item ->
+                    FilterChip(
+                        selected = item.id == state.semesterId,
+                        onClick = { viewModel.selectSemester(item.id) },
+                        label = { Text(item.label) }
+                    )
+                }
+            }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(pad)) {
                 items(state.kelas, key = { it.id }) { k ->
                     FilterChip(
                         selected = k.id == state.selectedId,
