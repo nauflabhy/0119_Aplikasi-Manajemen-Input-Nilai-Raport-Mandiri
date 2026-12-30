@@ -59,7 +59,7 @@
     <string-array name="menu_guru">
         <item>Daftar Siswa</item>
         <item>Input Nilai (segera)</item>
-        <item>Data Master (segera)</item>
+        <item>Data Master</item>
     </string-array>
     <string-array name="menu_siswa">
         <item>Lihat Nilai (segera)</item>
@@ -72,4 +72,29 @@
     <string name="siswa_empty">Belum ada siswa</string>
     <string name="siswa_nis">NIS: %1$s</string>
     <string name="siswa_error">Gagal memuat: %1$s</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="siswa_add">Tambah siswa</string>
+    <string name="siswa_edit">Ubah siswa</string>
+    <string name="siswa_name">Nama</string>
+    <string name="siswa_password">Kata sandi awal</string>
+    <string name="siswa_delete_title">Hapus siswa?</string>
+    <string name="siswa_delete_message">Data %1$s beserta semua nilainya akan dihapus permanen.</string>
+    <string name="tab_semester">Semester</string>
+    <string name="tab_kelas">Kelas</string>
+    <string name="tab_mapel">Mapel</string>
+    <string name="master_title">Data Master</string>
+    <string name="master_search">Cari</string>
+    <string name="master_empty">Data tidak ditemukan</string>
+    <string name="master_name">Nama</string>
+    <string name="master_year">Tahun ajaran (mis. 2026/2027)</string>
+    <string name="master_delete_title">Hapus data?</string>
+    <string name="master_delete_message">%1$s akan dihapus permanen.</string>
+    <string name="semester_active">Aktif</string>
+    <string name="kelas_info">%1$s, %2$d siswa</string>
+    <string name="kelas_subjects">Mapel</string>
+    <string name="kelas_no_semester">Belum ada semester untuk tahun ajaran kelas ini.</string>
+    <string name="action_add">Tambah</string>
 </resources>

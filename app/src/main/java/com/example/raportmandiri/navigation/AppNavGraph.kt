@@ -16,6 +16,7 @@ import com.example.raportmandiri.data.repository.SessionManager
 import com.example.raportmandiri.ui.auth.LoginScreen
 import com.example.raportmandiri.ui.auth.RegisterScreen
 import com.example.raportmandiri.ui.dashboard.DashboardScreen
+import com.example.raportmandiri.ui.master.MasterScreen
 import com.example.raportmandiri.ui.siswa.SiswaScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -55,8 +56,12 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
                     name = it.name,
                     role = it.role,
                     onKelolaSiswa = { navController.navigate(Routes.SISWA) },
+                    onDataMaster = { navController.navigate(Routes.MASTER) },
                     onLogout = { scope.launch { SessionManager.logout() } }
                 ) }
+        }
+        composable(Routes.MASTER) {
+            if (session?.role == "guru") MasterScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SISWA) {
             if (session?.role == "guru") SiswaScreen(onBack = { navController.popBackStack() })
@@ -66,7 +71,7 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
     // Satu tempat untuk semua sebab sesi berakhir: logout, idle, refresh ditolak
     LaunchedEffect(session == null) {
         val route = navController.currentDestination?.route
-        if (session == null && (route == Routes.DASHBOARD || route == Routes.SISWA)) {
+        if (session == null && (route == Routes.DASHBOARD || route == Routes.SISWA || route == Routes.MASTER)) {
             navController.navigate(Routes.LOGIN) { popUpTo(Routes.DASHBOARD) { inclusive = true } }
         }
     }

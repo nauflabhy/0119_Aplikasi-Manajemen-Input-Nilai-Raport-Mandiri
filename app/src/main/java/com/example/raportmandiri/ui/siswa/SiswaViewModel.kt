@@ -2,6 +2,9 @@ package com.example.raportmandiri.ui.siswa
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.raportmandiri.data.remote.ApiError
+import com.example.raportmandiri.data.remote.RegisterRequest
+import com.example.raportmandiri.data.remote.UbahSiswaRequest
 import com.example.raportmandiri.data.remote.KelasDto
 import com.example.raportmandiri.data.remote.RetrofitClient
 import com.example.raportmandiri.data.remote.SiswaDto
@@ -23,7 +26,10 @@ data class SiswaUiState(
     val search: String = "",
     val siswa: List<SiswaDto> = emptyList(),
     val isLoading: Boolean = true,
-    val error: String? = null
+    val error: String? = null,
+    val saving: Boolean = false,
+    val formError: String? = null,
+    val done: Int = 0 // bertambah tiap aksi berhasil, untuk menutup dialog
 )
 
 class SiswaViewModel : ViewModel() {
@@ -60,6 +66,41 @@ class SiswaViewModel : ViewModel() {
         return array.map { com.google.gson.Gson().fromJson(it, SiswaDto::class.java) }
     }
 
+    fun tambah(nis: String, nama: String, kelasId: Int, email: String, password: String) = aksi {
+        api.tambahSiswa(
+            RegisterRequest(role = "siswa", nis = nis, kelasId = kelasId, nama = nama, email = email, password = password)
+        )
+    }
+
+    fun ubah(id: Int, nis: String, nama: String, kelasId: Int) =
+        aksi { api.ubahSiswa(id, UbahSiswaRequest(nis, nama, kelasId)) }
+
+    fun hapus(id: Int) = aksi { api.hapusSiswa(id) }
+
+    fun resetForm() = _state.update { it.copy(formError = null) }
+
+    private fun aksi(call: suspend () -> Unit) {
+        if (_state.value.saving) return
+        _state.update { it.copy(saving = true, formError = null) }
+        viewModelScope.launch {
+            try {
+                call()
+                _state.update { it.copy(saving = false, done = it.done + 1) }
+                load()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(saving = false, formError = pesan(e)) }
+            }
+        }
+    }
+
+    private fun pesan(e: Exception): String {
+        val body = (e as? retrofit2.HttpException)?.response()?.errorBody()?.string()
+        val error = runCatching { com.google.gson.Gson().fromJson(body, ApiError::class.java) }.getOrNull()
+        return error?.errors?.joinToString("\n") { it.message } ?: error?.message ?: e.message.orEmpty()
+    }
+
     fun load(wait: Long = 0) {
         job?.cancel() // hasil pencarian lama tidak boleh menimpa yang baru
         job = viewModelScope.launch {
@@ -94,12 +135,7 @@ class SiswaViewModel : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                val body = (e as? retrofit2.HttpException)?.response()?.errorBody()?.string()
-                val apiError = runCatching {
-                    com.google.gson.Gson().fromJson(body, com.example.raportmandiri.data.remote.ApiError::class.java)
-                }.getOrNull()
-                val detail = apiError?.errors?.joinToString { it.message } ?: apiError?.message
-                _state.update { it.copy(isLoading = false, error = detail ?: e.message) }
+                _state.update { it.copy(isLoading = false, error = pesan(e)) }
             }
         }
     }

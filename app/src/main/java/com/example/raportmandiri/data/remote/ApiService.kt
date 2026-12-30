@@ -14,6 +14,34 @@ interface ApiService {
     @GET("kelas")
     suspend fun getDaftarKelas(): ApiResponse<List<KelasDto>>
 
+    @POST("siswa")
+    suspend fun tambahSiswa(@Body body: RegisterRequest): ApiResponse<Any>
+
+    @retrofit2.http.PUT("siswa/{id}")
+    suspend fun ubahSiswa(@Path("id") id: Int, @Body body: UbahSiswaRequest): ApiResponse<Any>
+
+    @retrofit2.http.DELETE("siswa/{id}")
+    suspend fun hapusSiswa(@Path("id") id: Int): ApiResponse<Any>
+
+    // Data Master (Guru): res = semester | kelas | mapel
+    @GET("{res}")
+    suspend fun getMaster(@Path("res") res: String, @Query("search") search: String?): ApiResponse<List<MasterDto>>
+
+    @POST("{res}")
+    suspend fun addMaster(@Path("res") res: String, @Body body: MasterRequest): ApiResponse<Any>
+
+    @retrofit2.http.PUT("{res}/{id}")
+    suspend fun editMaster(@Path("res") res: String, @Path("id") id: Int, @Body body: MasterRequest): ApiResponse<Any>
+
+    @retrofit2.http.DELETE("{res}/{id}")
+    suspend fun deleteMaster(@Path("res") res: String, @Path("id") id: Int): ApiResponse<Any>
+
+    @GET("kelas/{kelasId}/mapel")
+    suspend fun getMapelKelas(@Path("kelasId") kelasId: Int, @Query("semesterId") semesterId: Int): ApiResponse<List<Int>>
+
+    @retrofit2.http.PUT("kelas/{kelasId}/mapel")
+    suspend fun setMapelKelas(@Path("kelasId") kelasId: Int, @Body body: AturMapelRequest): ApiResponse<Any>
+
     @GET("semester")
     suspend fun getSemester(): ApiResponse<List<com.google.gson.JsonObject>>
 

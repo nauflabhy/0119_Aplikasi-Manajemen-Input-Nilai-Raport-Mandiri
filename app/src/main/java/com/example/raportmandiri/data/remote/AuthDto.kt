@@ -57,3 +57,24 @@ data class RefreshRequest(val refreshToken: String)
 data class TokenData(val accessToken: String, val refreshToken: String)
 
 data class SiswaDto(val id: Int, val nis: String, val nama: String, val email: String? = null)
+
+data class UbahSiswaRequest(val nis: String, val nama: String, val kelasId: Int)
+
+
+data class MasterDto(
+    val id: Int,
+    val nama: String? = null,
+    val jenis: String? = null,
+    val tahunAjaran: String? = null,
+    val aktif: Boolean? = null,
+    val jumlahSiswa: Int? = null
+)
+
+data class MasterRequest(
+    val nama: String? = null,
+    val jenis: String? = null,
+    val tahunAjaran: String? = null,
+    val aktif: Boolean? = null
+)
+
+data class AturMapelRequest(val semesterId: Int, val mapelIds: List<Int>)
