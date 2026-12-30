@@ -39,8 +39,8 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Navigation Compose (rute Login, Register, Dashboard)
   - [x] UI Login dan Register beserta validasi form
   - [x] `LoginViewModel` dan `RegisterViewModel` (state dengan StateFlow)
-  - [x] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳
-  - [x] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳
+  - [x] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT 
+  - [x] Integrasi Retrofit dan penyimpanan token di DataStore 
 
 ### Fase 3:     
 - [ ] **Minggu 11: Penyempurnaan Form Autentikasi & Resource UI** 🔄 *(sedang dikerjakan)*
@@ -49,9 +49,9 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Memindahkan seluruh teks UI ke `strings.xml` dan seluruh ukuran/jarak ke `dimens.xml`
   - [x] Membuat `UiText` agar `ViewModel` dapat mengirim pesan dari `strings.xml` tanpa bergantung pada `Context`
   - [x] Menyesuaikan `Validators`, `LoginViewModel`, dan `RegisterViewModel` agar memakai `UiText` untuk pesan error
-  - [x] Setup backend (Node.js + Express + MySQL) ⏳ *(lanjutan Minggu 10)*
-  - [x] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT ⏳ *(lanjutan Minggu 10)*
-  - [x] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) ⏳ *(lanjutan Minggu 10)*
+  - [x] Setup backend (Node.js + Express + MySQL) 
+  - [x] Endpoint `register`, `login`, `refresh`, dan `logout` dengan JWT 
+  - [x] Integrasi Retrofit dan penyimpanan token di DataStore (menggantikan `FakeAuthRepository`) 
      
   ### Fase 4:     
 - [ ] **Minggu 12: 
@@ -66,8 +66,21 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Integrasi Retrofit di Android: `RetrofitClient`, `ApiService`, DTO, dan `RemoteAuthRepository`
   - [x] Registrasi Guru dan Siswa tersambung ke backend; data tersimpan di tabel `guru` dan `siswa`, dengan pesan error per kolom dari server
   - [x] Login tersambung ke backend
-  - [x] Penyimpanan token di DataStore ⏳
-  - [x] Refresh token otomatis dan logout di aplikasi ⏳
-  - [x] Dasbor berdasarkan peran (Guru/Siswa) ⏳
-  - [x] Menyesuaikan backend dengan SRS bagian 3.5 (CRUDS Semester, Kelas, Siswa, dan Mata Pelajaran) ⏳
+  - [x] Penyimpanan token di DataStore 
+  - [x] Refresh token otomatis dan logout di aplikasi 
+  - [x] Dasbor berdasarkan peran (Guru/Siswa) 
+  - [x] Menyesuaikan backend dengan SRS bagian 3.5 (CRUDS Semester, Kelas, Siswa, dan Mata Pelajaran)
+
+  ### Fase 5:
+- [ ] **Minggu 13: Fitur Utama Guru dan Siswa** 🔄 *(sedang dikerjakan)*
+  - [x] Halaman Data Master (Semester, Kelas, Mata Pelajaran): tambah, lihat, ubah, hapus, cari, dan penempatan mata pelajaran per kelas
+  - [x] Halaman Daftar Siswa (Guru): tambah, lihat, ubah, hapus, dan cari berdasarkan nama atau NIS
+  - [x] Halaman Input Nilai (Guru): Tugas, UTS, UAS, tombol Total dan Simpan, ubah serta hapus nilai
+  - [x] Halaman Nilai Raport (Siswa) dan Cetak PDF, disimpan di perangkat serta bisa dibuka atau dibagikan
+  - [x] Kode sekolah untuk registrasi Guru, dengan batas percobaan gagal
+  - [x] Pilihan masuk sebagai Guru atau Siswa di halaman Login
+  - [x] Halaman Persetujuan Siswa: Guru menerima atau menolak akun yang baru mendaftar
+  - [x] Pengujian backend (smoke test dan data master) di MariaDB
+  - [x] Pengujian seluruh alur di emulator atau HP
+  - [x] Penyimpanan draf nilai di perangkat
      
