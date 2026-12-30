@@ -27,13 +27,13 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
 - [ ] **Minggu 9: Pembuatan Dokumen SRS**
   - Menentukan ruang lingkup aplikasi.
   - Mendata kebutuhan fungsional dan non-fungsional.
-  - Menyelesaikan draf dokumen *Software Requirements Specification* (SRS). [DALAM PROGRES]
+  - Menyelesaikan draf dokumen *Software Requirements Specification* (SRS).
   - Pembuatan Use Case Diagram, Activity Diagram, ERD, RAT, Flow diagram
   - Perancangan struktur tabel database MySQL
   - Pembuatan wireframe alur aplikasi multi-halaman
 
 ### Fase 2: 
-- [ ] **Minggu 10: Setup Project & Autentikasi** 🔄 *(sedang dikerjakan)*
+- [ ] **Minggu 10: Setup Project & Autentikasi** 
   - [x] Setup project Android (Kotlin, Jetpack Compose, Material 3) dan dependensi Gradle
   - [x] Struktur folder MVVM (data, navigation, ui, util)
   - [x] Navigation Compose (rute Login, Register, Dashboard)
@@ -43,7 +43,7 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Integrasi Retrofit dan penyimpanan token di DataStore 
 
 ### Fase 3:     
-- [ ] **Minggu 11: Penyempurnaan Form Autentikasi & Resource UI** 🔄 *(sedang dikerjakan)*
+- [ ] **Minggu 11: Penyempurnaan Form Autentikasi & Resource UI** 
   - [x] Menambahkan input **Nama Lengkap** pada halaman Register beserta validasi (wajib diisi, 3–100 karakter, hanya huruf, spasi, titik, apostrof, dan strip)
   - [x] Memperluas kontrak `AuthRepository.register()` dengan parameter `name`
   - [x] Memindahkan seluruh teks UI ke `strings.xml` dan seluruh ukuran/jarak ke `dimens.xml`
@@ -80,7 +80,7 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Kode sekolah untuk registrasi Guru, dengan batas percobaan gagal
   - [x] Pilihan masuk sebagai Guru atau Siswa di halaman Login
   - [x] Halaman Persetujuan Siswa: Guru menerima atau menolak akun yang baru mendaftar
-  - [x] Pengujian backend (smoke test dan data master) di MariaDB
-  - [x] Pengujian seluruh alur di emulator atau HP
+  - [x] Pengujian backend
+  - [x] Pengujian seluruh alur di emulator
   - [x] Penyimpanan draf nilai di perangkat
      
