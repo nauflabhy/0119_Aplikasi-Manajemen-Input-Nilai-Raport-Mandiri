@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.raportmandiri.R
 
 @Composable
-fun DashboardScreen(name: String, role: String, onLogout: () -> Unit) {
+fun DashboardScreen(name: String, role: String, onKelolaSiswa: () -> Unit, onLogout: () -> Unit) {
     val isGuru = role == "guru"
     val menus = stringArrayResource(if (isGuru) R.array.menu_guru else R.array.menu_siswa)
     val pad = dimensionResource(R.dimen.spacing_medium)
@@ -30,8 +30,14 @@ fun DashboardScreen(name: String, role: String, onLogout: () -> Unit) {
         ) {
             Text(stringResource(R.string.dashboard_greeting, name), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(if (isGuru) R.string.role_guru else R.string.role_siswa))
-            menus.forEach { menu ->
-                Card(Modifier.fillMaxWidth()) { Text(menu, Modifier.padding(pad)) }
+            menus.forEachIndexed { index, menu ->
+                if (isGuru && index == 0) {
+                    Card(onClick = onKelolaSiswa, modifier = Modifier.fillMaxWidth()) {
+                        Text(menu, Modifier.padding(pad))
+                    }
+                } else {
+                    Card(Modifier.fillMaxWidth()) { Text(menu, Modifier.padding(pad)) }
+                }
             }
             Button(onClick = onLogout) { Text(stringResource(R.string.action_logout)) }
         }

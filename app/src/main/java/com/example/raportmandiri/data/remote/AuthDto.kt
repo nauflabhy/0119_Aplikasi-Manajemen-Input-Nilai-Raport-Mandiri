@@ -55,3 +55,5 @@ data class UserDto(
 data class RefreshRequest(val refreshToken: String)
 
 data class TokenData(val accessToken: String, val refreshToken: String)
+
+data class SiswaDto(val id: Int, val nis: String, val nama: String, val email: String? = null)

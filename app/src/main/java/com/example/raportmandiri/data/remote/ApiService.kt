@@ -6,8 +6,20 @@ import com.example.raportmandiri.data.remote.RegisterRequest
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ApiService {
+    // Daftar siswa (Guru). Cocokkan dua path ini dengan routes di backend.
+    @GET("kelas")
+    suspend fun getDaftarKelas(): ApiResponse<List<KelasDto>>
+
+    @GET("kelas/{kelasId}/siswa")
+    suspend fun getSiswa(
+        @Path("kelasId") kelasId: Int,
+        @Query("search") search: String?
+    ): ApiResponse<List<SiswaDto>>
+
     @GET("auth/kelas")
     suspend fun getKelas(): ApiResponse<List<KelasDto>>
 

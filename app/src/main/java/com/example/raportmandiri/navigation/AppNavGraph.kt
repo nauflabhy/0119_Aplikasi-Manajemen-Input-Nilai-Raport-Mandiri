@@ -16,6 +16,7 @@ import com.example.raportmandiri.data.repository.SessionManager
 import com.example.raportmandiri.ui.auth.LoginScreen
 import com.example.raportmandiri.ui.auth.RegisterScreen
 import com.example.raportmandiri.ui.dashboard.DashboardScreen
+import com.example.raportmandiri.ui.siswa.SiswaScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -50,13 +51,22 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
             )
         }
         composable(Routes.DASHBOARD) {
-            session?.let { DashboardScreen(it.name, it.role) { scope.launch { SessionManager.logout() } } }
+            session?.let { DashboardScreen(
+                    name = it.name,
+                    role = it.role,
+                    onKelolaSiswa = { navController.navigate(Routes.SISWA) },
+                    onLogout = { scope.launch { SessionManager.logout() } }
+                ) }
+        }
+        composable(Routes.SISWA) {
+            if (session?.role == "guru") SiswaScreen(onBack = { navController.popBackStack() })
         }
     }
 
     // Satu tempat untuk semua sebab sesi berakhir: logout, idle, refresh ditolak
     LaunchedEffect(session == null) {
-        if (session == null && navController.currentDestination?.route == Routes.DASHBOARD) {
+        val route = navController.currentDestination?.route
+        if (session == null && (route == Routes.DASHBOARD || route == Routes.SISWA)) {
             navController.navigate(Routes.LOGIN) { popUpTo(Routes.DASHBOARD) { inclusive = true } }
         }
     }

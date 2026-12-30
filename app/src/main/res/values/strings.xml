@@ -57,7 +57,7 @@
     <string name="role_guru">Guru</string>
     <string name="role_siswa">Siswa</string>
     <string-array name="menu_guru">
-        <item>Daftar Siswa (segera)</item>
+        <item>Daftar Siswa</item>
         <item>Input Nilai (segera)</item>
         <item>Data Master (segera)</item>
     </string-array>
@@ -65,4 +65,11 @@
         <item>Lihat Nilai (segera)</item>
         <item>Cetak Raport (segera)</item>
     </string-array>
+    <string name="action_back">Kembali</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="siswa_title">Daftar Siswa</string>
+    <string name="siswa_search">Cari nama atau NIS</string>
+    <string name="siswa_empty">Belum ada siswa</string>
+    <string name="siswa_nis">NIS: %1$s</string>
+    <string name="siswa_error">Gagal memuat: %1$s</string>
 </resources>
