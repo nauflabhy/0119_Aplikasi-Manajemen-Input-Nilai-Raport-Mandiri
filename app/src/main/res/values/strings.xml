@@ -58,7 +58,7 @@
     <string name="role_siswa">Siswa</string>
     <string-array name="menu_guru">
         <item>Daftar Siswa</item>
-        <item>Input Nilai (segera)</item>
+        <item>Input Nilai</item>
         <item>Data Master</item>
     </string-array>
     <string-array name="menu_siswa">
@@ -97,4 +97,15 @@
     <string name="kelas_subjects">Mapel</string>
     <string name="kelas_no_semester">Belum ada semester untuk tahun ajaran kelas ini.</string>
     <string name="action_add">Tambah</string>
+    <string name="nilai_title">Input Nilai</string>
+    <string name="nilai_total">Total</string>
+    <string name="nilai_saved">Perubahan nilai tersimpan.</string>
+    <string name="nilai_no_subject">Belum ada mata pelajaran. Tambahkan lewat Data Master, tombol Mapel pada kelas.</string>
+    <string name="nilai_final">Nilai akhir: %1$s</string>
+    <string name="nilai_empty">Belum ada nilai</string>
+    <string name="nilai_invalid">Isi angka 0 sampai 100, maksimal 2 desimal</string>
+    <string name="nilai_press_total">Tekan Total untuk menghitung nilai akhir</string>
+    <string name="nilai_delete">Hapus nilai</string>
+    <string name="nilai_delete_title">Hapus nilai?</string>
+    <string name="nilai_delete_message">Nilai Tugas, UTS, dan UAS mata pelajaran ini akan dikosongkan.</string>
 </resources>

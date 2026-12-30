@@ -3,6 +3,7 @@ package com.example.raportmandiri.data.remote
 import com.example.raportmandiri.data.remote.ApiResponse
 import com.example.raportmandiri.data.remote.KelasDto
 import com.example.raportmandiri.data.remote.RegisterRequest
+import com.example.raportmandiri.data.remote.*
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -22,6 +23,25 @@ interface ApiService {
 
     @retrofit2.http.DELETE("siswa/{id}")
     suspend fun hapusSiswa(@Path("id") id: Int): ApiResponse<Any>
+
+    // Input nilai (Guru)
+    @GET("siswa/{siswaId}/mapel")
+    suspend fun getMapelSiswa(@Path("siswaId") siswaId: Int, @Query("kelasId") kelasId: Int, @Query("semesterId") semesterId: Int): ApiResponse<MapelSiswaData>
+
+    @GET("nilai/form/{siswaId}/{mapelId}")
+    suspend fun getNilaiForm(@Path("siswaId") siswaId: Int, @Path("mapelId") mapelId: Int, @Query("kelasId") kelasId: Int, @Query("semesterId") semesterId: Int): ApiResponse<NilaiFormData>
+
+    @POST("nilai/hitung")
+    suspend fun hitungNilai(@Body body: HitungRequest): ApiResponse<HitungData>
+
+    @POST("nilai")
+    suspend fun createNilai(@Body body: NilaiRequest): ApiResponse<Any>
+
+    @retrofit2.http.PUT("nilai/{id}")
+    suspend fun updateNilai(@Path("id") id: Int, @Body body: NilaiRequest): ApiResponse<Any>
+
+    @retrofit2.http.DELETE("nilai/{id}")
+    suspend fun deleteNilai(@Path("id") id: Int): ApiResponse<Any>
 
     // Data Master (Guru): res = semester | kelas | mapel
     @GET("{res}")
