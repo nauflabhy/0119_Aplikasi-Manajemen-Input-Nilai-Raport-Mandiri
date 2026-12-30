@@ -1,5 +1,10 @@
 package com.example.raportmandiri.ui.auth
 
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import com.example.raportmandiri.data.repository.AccountType
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,6 +42,7 @@ import com.example.raportmandiri.ui.components.FormSheet
 import com.example.raportmandiri.ui.components.PasswordTextField
 import com.example.raportmandiri.ui.components.PrimaryButton
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
@@ -73,6 +79,19 @@ fun LoginScreen(
                 subtitle = stringResource(R.string.login_subtitle)
             )
             FormSheet {
+                Text(stringResource(R.string.login_as), style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(spacingSmall))
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    AccountType.entries.forEachIndexed { index, type ->
+                        SegmentedButton(
+                            selected = state.accountType == type,
+                            onClick = { viewModel.onAccountTypeChange(type) },
+                            shape = SegmentedButtonDefaults.itemShape(index, AccountType.entries.size),
+                            enabled = !state.isLoading
+                        ) { Text(type.label) }
+                    }
+                }
+                Spacer(Modifier.height(spacingMedium))
                 AppTextField(
                     value = state.email,
                     onValueChange = viewModel::onEmailChange,

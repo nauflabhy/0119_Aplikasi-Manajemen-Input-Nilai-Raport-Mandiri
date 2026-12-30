@@ -12,6 +12,7 @@
     <string name="label_kelas">Kelas</string>
 
     <!-- Login -->
+    <string name="login_as">Masuk sebagai</string>
     <string name="login_title">Raport Mandiri</string>
     <string name="login_subtitle">Masuk untuk melihat dan mengelola nilai raport.</string>
     <string name="login_no_account">Belum punya akun?</string>
@@ -25,7 +26,7 @@
     <string name="register_as">Daftar sebagai</string>
     <string name="register_have_account">Sudah punya akun?</string>
     <string name="register_password_hint">Minimal 8 karakter, gabungan huruf dan angka</string>
-    <string name="register_success">Akun berhasil dibuat. Silakan masuk.</string>
+    <string name="register_success">Akun berhasil dibuat. Akun siswa bisa dipakai setelah disetujui Guru.</string>
     <string name="register_failed_default">Gagal mendaftar. Coba lagi.</string>
 
     <!-- Dashboard -->
@@ -60,11 +61,19 @@
         <item>Daftar Siswa</item>
         <item>Input Nilai</item>
         <item>Data Master</item>
+        <item>Persetujuan Siswa</item>
     </string-array>
     <string-array name="menu_siswa">
         <item>Lihat Nilai</item>
         <item>Cetak Raport</item>
     </string-array>
+    <string name="persetujuan_title">Persetujuan Siswa</string>
+    <string name="persetujuan_empty">Tidak ada pendaftar yang menunggu</string>
+    <string name="persetujuan_info">NIS: %1$s, kelas %2$s</string>
+    <string name="persetujuan_tolak_title">Tolak pendaftaran?</string>
+    <string name="persetujuan_tolak_message">Akun %1$s akan dihapus.</string>
+    <string name="action_terima">Terima</string>
+    <string name="action_tolak">Tolak</string>
     <string name="action_back">Kembali</string>
     <string name="action_retry">Coba lagi</string>
     <string name="siswa_title">Daftar Siswa</string>

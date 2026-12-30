@@ -17,7 +17,7 @@ class ApiException(
 ) : Exception(message)
 
 interface AuthRepository {
-    suspend fun login(email: String, password: String): Result<AuthUser>
+    suspend fun login(type: AccountType, email: String, password: String): Result<AuthUser>
     suspend fun getKelas(): Result<List<KelasDto>>
     suspend fun register(
         type: AccountType,
@@ -31,7 +31,7 @@ interface AuthRepository {
 }
 
 class FakeAuthRepository : AuthRepository {
-    override suspend fun login(email: String, password: String): Result<AuthUser> {
+    override suspend fun login(type: AccountType, email: String, password: String): Result<AuthUser> {
         delay(800)
         return if (email == "admin@sekolah.id" && password == "password1")
             Result.success(AuthUser(1, "Admin Sekolah", "admin"))

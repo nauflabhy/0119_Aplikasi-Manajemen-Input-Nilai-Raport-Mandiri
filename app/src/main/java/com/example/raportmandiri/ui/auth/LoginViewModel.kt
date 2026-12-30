@@ -1,5 +1,6 @@
 package com.example.raportmandiri.ui.auth
 
+import com.example.raportmandiri.data.repository.AccountType
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.raportmandiri.R
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class LoginUiState(
+    val accountType: AccountType = AccountType.SISWA,
     val email: String = "",
     val password: String = "",
     val emailError: UiText? = null,
@@ -30,6 +32,7 @@ class LoginViewModel(
     private val _state = MutableStateFlow(LoginUiState())
     val state: StateFlow<LoginUiState> = _state.asStateFlow()
 
+    fun onAccountTypeChange(type: AccountType) = _state.update { it.copy(accountType = type) }
     fun onEmailChange(value: String) = _state.update { it.copy(email = value, emailError = null) }
     fun onPasswordChange(value: String) = _state.update { it.copy(password = value, passwordError = null) }
     fun onErrorShown() = _state.update { it.copy(errorMessage = null) }
@@ -47,7 +50,7 @@ class LoginViewModel(
 
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
-            repository.login(s.email.trim(), s.password)
+            repository.login(s.accountType, s.email.trim(), s.password)
                 .onSuccess { _state.update { it.copy(isLoading = false, isSuccess = true) } }
                 .onFailure { e ->
                     _state.update {

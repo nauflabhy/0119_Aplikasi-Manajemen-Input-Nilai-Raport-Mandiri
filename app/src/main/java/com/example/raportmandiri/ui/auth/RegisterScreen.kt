@@ -85,6 +85,8 @@ fun RegisterScreen(
             AuthHeader(
                 title = stringResource(R.string.register_title),
                 subtitle = stringResource(R.string.register_subtitle),
+                onBackClick = onNavigateToLogin,
+                enabled = !state.isLoading
             )
             FormSheet {
                 Text(stringResource(R.string.register_as), style = MaterialTheme.typography.titleMedium)

@@ -1,5 +1,6 @@
 package com.example.raportmandiri.navigation
 
+import com.example.raportmandiri.ui.persetujuan.PersetujuanScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,6 +61,7 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
                     onKelolaSiswa = { navController.navigate(Routes.SISWA) },
                     onLihatNilai = { navController.navigate(Routes.RAPORT) },
                     onInputNilai = { navController.navigate(Routes.NILAI) },
+                    onPersetujuan = { navController.navigate(Routes.PERSETUJUAN) },
                     onDataMaster = { navController.navigate(Routes.MASTER) },
                     onLogout = { scope.launch { SessionManager.logout() } }
                 ) }
@@ -73,6 +75,9 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
         composable(Routes.MASTER) {
             if (session?.role == "guru") MasterScreen(onBack = { navController.popBackStack() })
         }
+        composable(Routes.PERSETUJUAN) {
+            if (session?.role == "guru") PersetujuanScreen(onBack = { navController.popBackStack() })
+        }
         composable(Routes.SISWA) {
             if (session?.role == "guru") SiswaScreen(onBack = { navController.popBackStack() })
         }
@@ -81,7 +86,7 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
     // Satu tempat untuk semua sebab sesi berakhir: logout, idle, refresh ditolak
     LaunchedEffect(session == null) {
         val route = navController.currentDestination?.route
-        if (session == null && (route == Routes.DASHBOARD || route == Routes.SISWA || route == Routes.MASTER || route == Routes.NILAI || route == Routes.RAPORT)) {
+        if (session == null && (route == Routes.DASHBOARD || route == Routes.SISWA || route == Routes.MASTER || route == Routes.NILAI || route == Routes.RAPORT || route == Routes.PERSETUJUAN)) {
             navController.navigate(Routes.LOGIN) { popUpTo(Routes.DASHBOARD) { inclusive = true } }
         }
     }

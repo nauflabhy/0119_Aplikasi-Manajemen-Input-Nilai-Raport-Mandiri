@@ -16,9 +16,9 @@ class RemoteAuthRepository(
     private val api: ApiService = RetrofitClient.api
 ) : AuthRepository {
 
-    override suspend fun login(email: String, password: String): Result<AuthUser> =
+    override suspend fun login(type: AccountType, email: String, password: String): Result<AuthUser> =
         safeCall {
-            val data = api.login(LoginRequest(email, password)).data
+            val data = api.login(LoginRequest(email, password, type.name.lowercase())).data
                 ?: throw IOException("Respons server kosong")
             TokenStore.save(
                 Session(
