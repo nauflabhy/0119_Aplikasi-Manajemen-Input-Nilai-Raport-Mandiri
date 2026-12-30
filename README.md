@@ -72,7 +72,7 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Menyesuaikan backend dengan SRS bagian 3.5 (CRUDS Semester, Kelas, Siswa, dan Mata Pelajaran)
 
   ### Fase 5:
-- [ ] **Minggu 13: Fitur Utama Guru dan Siswa** 🔄 *(sedang dikerjakan)*
+- [ ] **Minggu 13: Fitur Utama Guru dan Siswa**
   - [x] Halaman Data Master (Semester, Kelas, Mata Pelajaran): tambah, lihat, ubah, hapus, cari, dan penempatan mata pelajaran per kelas
   - [x] Halaman Daftar Siswa (Guru): tambah, lihat, ubah, hapus, dan cari berdasarkan nama atau NIS
   - [x] Halaman Input Nilai (Guru): Tugas, UTS, UAS, tombol Total dan Simpan, ubah serta hapus nilai
