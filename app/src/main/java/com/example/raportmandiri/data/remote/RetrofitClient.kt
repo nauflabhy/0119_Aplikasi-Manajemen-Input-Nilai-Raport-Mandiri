@@ -14,13 +14,19 @@ object RetrofitClient {
     val api: ApiService by lazy {
         // BASIC saja: level BODY akan mencetak password ke Logcat
         val logging = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC }
-        val client = OkHttpClient.Builder().addInterceptor(logging).build()
-
-        Retrofit.Builder()
-            .baseUrl(BASE_URL)
-            .client(client)
-            .addConverterFactory(GsonConverterFactory.create())
+        val client = OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor())
+            .addInterceptor(logging)
+            .authenticator(TokenAuthenticator(create(OkHttpClient.Builder().build())))
             .build()
-            .create(ApiService::class.java)
+
+        create(client)
     }
+
+    private fun create(client: OkHttpClient): ApiService = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .client(client)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(ApiService::class.java)
 }

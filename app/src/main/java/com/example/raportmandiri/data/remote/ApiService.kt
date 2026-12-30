@@ -16,4 +16,10 @@ interface ApiService {
 
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): ApiResponse<LoginData>
+
+    @POST("auth/refresh")
+    suspend fun refresh(@Body body: RefreshRequest): ApiResponse<TokenData>
+
+    @POST("auth/logout")
+    suspend fun logout(@Body body: RefreshRequest): ApiResponse<Any>
 }

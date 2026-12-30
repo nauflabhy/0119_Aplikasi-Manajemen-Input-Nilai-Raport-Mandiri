@@ -51,3 +51,7 @@ data class UserDto(
     val nis: String? = null,
     val kelas: KelasDto? = null
 )
+
+data class RefreshRequest(val refreshToken: String)
+
+data class TokenData(val accessToken: String, val refreshToken: String)

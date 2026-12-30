@@ -1,17 +1,38 @@
 package com.example.raportmandiri.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.raportmandiri.data.local.Session
+import com.example.raportmandiri.data.local.TokenStore
+import com.example.raportmandiri.data.repository.SessionManager
 import com.example.raportmandiri.ui.auth.LoginScreen
 import com.example.raportmandiri.ui.auth.RegisterScreen
 import com.example.raportmandiri.ui.dashboard.DashboardScreen
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private data class Loaded(val session: Session?)
 
 @Composable
 fun AppNavGraph(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = Routes.LOGIN) {
+    val state by produceState<Loaded?>(null) {
+        SessionManager.logoutIfIdle()
+        TokenStore.session.collect { value = Loaded(it) }
+    }
+    val loaded = state ?: return
+    val session = loaded.session
+    val scope = rememberCoroutineScope()
+    val start = remember { if (session == null) Routes.LOGIN else Routes.DASHBOARD }
+
+    NavHost(navController = navController, startDestination = start) {
         composable(Routes.LOGIN) {
             LoginScreen(
                 onLoginSuccess = {
@@ -29,13 +50,20 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
             )
         }
         composable(Routes.DASHBOARD) {
-            DashboardScreen(
-                onLogout = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.DASHBOARD) { inclusive = true }
-                    }
-                }
-            )
+            session?.let { DashboardScreen(it.name, it.role) { scope.launch { SessionManager.logout() } } }
+        }
+    }
+
+    // Satu tempat untuk semua sebab sesi berakhir: logout, idle, refresh ditolak
+    LaunchedEffect(session == null) {
+        if (session == null && navController.currentDestination?.route == Routes.DASHBOARD) {
+            navController.navigate(Routes.LOGIN) { popUpTo(Routes.DASHBOARD) { inclusive = true } }
+        }
+    }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000)
+            SessionManager.logoutIfIdle()
         }
     }
 }

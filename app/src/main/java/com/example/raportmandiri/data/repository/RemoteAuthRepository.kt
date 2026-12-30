@@ -1,5 +1,7 @@
 package com.example.raportmandiri.data.repository
 
+import com.example.raportmandiri.data.local.Session
+import com.example.raportmandiri.data.local.TokenStore
 import com.example.raportmandiri.data.remote.ApiError
 import com.example.raportmandiri.data.remote.ApiService
 import com.example.raportmandiri.data.remote.KelasDto
@@ -18,7 +20,13 @@ class RemoteAuthRepository(
         safeCall {
             val data = api.login(LoginRequest(email, password)).data
                 ?: throw IOException("Respons server kosong")
-            // TODO langkah berikutnya: simpan data.accessToken & data.refreshToken ke DataStore
+            TokenStore.save(
+                Session(
+                    data.accessToken, data.refreshToken, data.user.nama, data.user.role,
+                    data.sessionIdleTimeoutMinutes, System.currentTimeMillis()
+                )
+            )
+            SessionManager.touch()
             AuthUser(id = data.user.id, name = data.user.nama, role = data.user.role)
         }
 

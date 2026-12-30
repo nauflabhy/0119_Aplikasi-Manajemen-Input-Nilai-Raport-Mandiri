@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -47,18 +46,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
 import com.example.raportmandiri.R
 
 /** Header hijau papan tulis dengan garis kuning kecil sebagai satu-satunya aksen. */
 @Composable
-fun AuthHeader(
-    title: String,
-    subtitle: String,
-    modifier: Modifier = Modifier,
-    onBackClick: (() -> Unit)? = null,
-    enabled: Boolean = true
-) {
+fun AuthHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
     val spacingLarge = dimensionResource(R.dimen.spacing_large)
     Column(
         modifier
@@ -68,35 +60,19 @@ fun AuthHeader(
             .padding(
                 start = spacingLarge,
                 end = spacingLarge,
-                top = if (onBackClick != null) dimensionResource(R.dimen.spacing_small) else dimensionResource(R.dimen.auth_header_padding_top),
+                top = dimensionResource(R.dimen.auth_header_padding_top),
                 bottom = spacingLarge + dimensionResource(R.dimen.form_sheet_overlap)
             )
     ) {
-        if (onBackClick != null) {
-            IconButton(
-                onClick = onBackClick,
-                enabled = enabled,
-                modifier = Modifier.offset(x = (-12).dp)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.cd_back),
-                    tint = MaterialTheme.colorScheme.onPrimary
+        Box(
+            Modifier
+                .width(dimensionResource(R.dimen.accent_bar_width))
+                .height(dimensionResource(R.dimen.accent_bar_height))
+                .background(
+                    MaterialTheme.colorScheme.secondary,
+                    RoundedCornerShape(dimensionResource(R.dimen.accent_bar_corner))
                 )
-            }
-            Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
-        } else {
-            Box(
-                Modifier
-                    .width(dimensionResource(R.dimen.accent_bar_width))
-                    .height(dimensionResource(R.dimen.accent_bar_height))
-                    .background(
-                        MaterialTheme.colorScheme.secondary,
-                        RoundedCornerShape(dimensionResource(R.dimen.accent_bar_corner))
-                    )
-            )
-            Spacer(Modifier.height(dimensionResource(R.dimen.spacing_medium)))
-        }
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.spacing_medium)))
         Text(title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimary)
         Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))

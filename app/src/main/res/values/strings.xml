@@ -33,7 +33,6 @@
     <string name="dashboard_placeholder">Login berhasil. Halaman ini akan diganti sesuai peran pengguna.</string>
 
     <!-- Aksesibilitas -->
-    <string name="cd_back">Kembali</string>
     <string name="cd_hide_password">Sembunyikan password</string>
     <string name="cd_show_password">Tampilkan password</string>
 
@@ -54,4 +53,16 @@
     <string name="error_identity_digits_only">%1$s hanya boleh berisi angka</string>
     <string name="error_identity_length">%1$s harus 5 sampai %2$d digit</string>
     <string name="error_kelas_required">Kelas wajib dipilih</string>
+    <string name="dashboard_greeting">Halo, %1$s</string>
+    <string name="role_guru">Guru</string>
+    <string name="role_siswa">Siswa</string>
+    <string-array name="menu_guru">
+        <item>Daftar Siswa (segera)</item>
+        <item>Input Nilai (segera)</item>
+        <item>Data Master (segera)</item>
+    </string-array>
+    <string-array name="menu_siswa">
+        <item>Lihat Nilai (segera)</item>
+        <item>Cetak Raport (segera)</item>
+    </string-array>
 </resources>
