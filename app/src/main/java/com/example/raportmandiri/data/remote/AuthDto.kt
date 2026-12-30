@@ -7,7 +7,8 @@ data class RegisterRequest(
     val kelasId: Int? = null,  // hanya siswa
     val nama: String,
     val email: String,
-    val password: String
+    val password: String,
+    val kodeSekolah: String? = null // hanya guru
 )
 
 data class ApiResponse<T>(

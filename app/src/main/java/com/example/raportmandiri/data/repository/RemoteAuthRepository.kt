@@ -39,7 +39,8 @@ class RemoteAuthRepository(
         identityNumber: String,
         email: String,
         password: String,
-        kelasId: Int?
+        kelasId: Int?,
+        kodeSekolah: String?
     ): Result<Unit> = safeCall {
         api.register(
             RegisterRequest(
@@ -49,7 +50,8 @@ class RemoteAuthRepository(
                 kelasId = kelasId.takeIf { type == AccountType.SISWA },
                 nama = name,
                 email = email,
-                password = password
+                password = password,
+                kodeSekolah = kodeSekolah.takeIf { type == AccountType.GURU }
             )
         )
         Unit

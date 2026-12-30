@@ -25,7 +25,8 @@ interface AuthRepository {
         identityNumber: String,
         email: String,
         password: String,
-        kelasId: Int? = null
+        kelasId: Int? = null,
+        kodeSekolah: String? = null
     ): Result<Unit>
 }
 
@@ -46,7 +47,8 @@ class FakeAuthRepository : AuthRepository {
         identityNumber: String,
         email: String,
         password: String,
-        kelasId: Int?
+        kelasId: Int?,
+        kodeSekolah: String?
     ): Result<Unit> {
         delay(800)
         return Result.success(Unit)

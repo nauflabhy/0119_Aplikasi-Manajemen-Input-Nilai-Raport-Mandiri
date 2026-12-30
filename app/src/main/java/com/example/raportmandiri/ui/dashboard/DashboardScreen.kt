@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.raportmandiri.R
 
 @Composable
-fun DashboardScreen(name: String, role: String, onKelolaSiswa: () -> Unit, onInputNilai: () -> Unit, onDataMaster: () -> Unit, onLogout: () -> Unit) {
+fun DashboardScreen(name: String, role: String, onKelolaSiswa: () -> Unit, onInputNilai: () -> Unit, onLihatNilai: () -> Unit, onDataMaster: () -> Unit, onLogout: () -> Unit) {
     val isGuru = role == "guru"
     val menus = stringArrayResource(if (isGuru) R.array.menu_guru else R.array.menu_siswa)
     val pad = dimensionResource(R.dimen.spacing_medium)
@@ -36,6 +36,9 @@ fun DashboardScreen(name: String, role: String, onKelolaSiswa: () -> Unit, onInp
                     Card(onClick = buka, modifier = Modifier.fillMaxWidth()) {
                         Text(menu, Modifier.padding(pad))
                     }
+                } else if (!isGuru) {
+                    // Lihat nilai dan cetak ada di layar yang sama
+                    Card(onClick = onLihatNilai, modifier = Modifier.fillMaxWidth()) { Text(menu, Modifier.padding(pad)) }
                 } else {
                     Card(Modifier.fillMaxWidth()) { Text(menu, Modifier.padding(pad)) }
                 }

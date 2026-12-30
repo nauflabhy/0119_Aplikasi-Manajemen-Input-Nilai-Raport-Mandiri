@@ -24,6 +24,13 @@ interface ApiService {
     @retrofit2.http.DELETE("siswa/{id}")
     suspend fun hapusSiswa(@Path("id") id: Int): ApiResponse<Any>
 
+    // Nilai raport (Siswa)
+    @GET("raport/saya")
+    suspend fun getRaport(@Query("kelasId") kelasId: Int, @Query("semesterId") semesterId: Int): ApiResponse<RaportData>
+
+    @GET("raport/saya/cetak")
+    suspend fun getCetakRaport(@Query("kelasId") kelasId: Int, @Query("semesterId") semesterId: Int): ApiResponse<RaportData>
+
     // Input nilai (Guru)
     @GET("siswa/{siswaId}/mapel")
     suspend fun getMapelSiswa(@Path("siswaId") siswaId: Int, @Query("kelasId") kelasId: Int, @Query("semesterId") semesterId: Int): ApiResponse<MapelSiswaData>

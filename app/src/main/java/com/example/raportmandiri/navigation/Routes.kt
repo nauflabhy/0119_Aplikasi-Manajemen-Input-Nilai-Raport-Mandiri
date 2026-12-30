@@ -7,4 +7,5 @@ object Routes {
     const val SISWA = "siswa"
     const val MASTER = "master"
     const val NILAI = "nilai"
+    const val RAPORT = "raport"
 }

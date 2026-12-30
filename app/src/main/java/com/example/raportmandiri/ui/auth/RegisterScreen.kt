@@ -132,6 +132,16 @@ fun RegisterScreen(
                         }
                     }
                 }
+                if (state.accountType == AccountType.GURU) {
+                    Spacer(Modifier.height(spacingSmall))
+                    PasswordTextField(
+                        value = state.kode,
+                        onValueChange = viewModel::onKodeChange,
+                        label = stringResource(R.string.label_kode_sekolah),
+                        error = state.kodeError?.asString(),
+                        enabled = !state.isLoading
+                    )
+                }
                 Spacer(Modifier.height(spacingSmall))
                 AppTextField(
                     value = state.email,

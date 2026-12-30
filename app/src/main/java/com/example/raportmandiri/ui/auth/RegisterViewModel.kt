@@ -23,6 +23,8 @@ data class RegisterUiState(
     val kelasOptions: List<KelasDto> = emptyList(),
     val selectedKelas: KelasDto? = null,
     val isKelasLoading: Boolean = false,
+    val kode: String = "",
+    val kodeError: UiText? = null,
     val email: String = "",
     val password: String = "",
     val confirmPassword: String = "",
@@ -68,13 +70,14 @@ class RegisterViewModel(
     }
 
     fun onAccountTypeChange(type: AccountType) = _state.update {
-        it.copy(accountType = type, identity = "", identityError = null, selectedKelas = null, kelasError = null)
+        it.copy(accountType = type, identity = "", identityError = null, selectedKelas = null, kelasError = null, kode = "", kodeError = null)
     }
     fun onNameChange(v: String) = _state.update { it.copy(name = v, nameError = null) }
     fun onIdentityChange(v: String) = _state.update { it.copy(identity = v.filter(Char::isDigit), identityError = null) }
     fun onKelasSelected(nama: String) = _state.update { st ->
         st.copy(selectedKelas = st.kelasOptions.firstOrNull { it.nama == nama }, kelasError = null)
     }
+    fun onKodeChange(v: String) = _state.update { it.copy(kode = v, kodeError = null) }
     fun onEmailChange(v: String) = _state.update { it.copy(email = v, emailError = null) }
     fun onPasswordChange(v: String) = _state.update { it.copy(password = v, passwordError = null, confirmError = null) }
     fun onConfirmChange(v: String) = _state.update { it.copy(confirmPassword = v, confirmError = null) }
@@ -90,9 +93,13 @@ class RegisterViewModel(
         val emailError = Validators.email(s.email.trim())
         val passwordError = Validators.newPassword(s.password)
         val confirmError = Validators.confirmPassword(s.password, s.confirmPassword)
-        if (listOf(nameError, identityError, kelasError, emailError, passwordError, confirmError).any { it != null }) {
+        val kodeError = if (s.accountType == AccountType.GURU && s.kode.isBlank()) {
+            UiText.Res(R.string.error_kode_required)
+        } else null
+        if (listOf(kodeError, nameError, identityError, kelasError, emailError, passwordError, confirmError).any { it != null }) {
             _state.update {
                 it.copy(
+                    kodeError = kodeError,
                     nameError = nameError,
                     identityError = identityError,
                     kelasError = kelasError,
@@ -107,7 +114,7 @@ class RegisterViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
             val kelasId = if (s.accountType == AccountType.SISWA) s.selectedKelas?.id else null
-            repository.register(s.accountType, s.name.trim(), s.identity, s.email.trim(), s.password, kelasId)
+            repository.register(s.accountType, s.name.trim(), s.identity, s.email.trim(), s.password, kelasId, s.kode.trim())
                 .onSuccess { _state.update { it.copy(isLoading = false, isSuccess = true) } }
                 .onFailure { e ->
                     // Pesan per kolom dari server (mis. "Email sudah digunakan")
@@ -118,6 +125,7 @@ class RegisterViewModel(
                     _state.update { st ->
                         st.copy(
                             isLoading = false,
+                            kodeError = field("kodeSekolah") ?: st.kodeError,
                             nameError = field("nama") ?: st.nameError,
                             identityError = field("nip", "nis") ?: st.identityError,
                             kelasError = field("kelasId") ?: st.kelasError,
