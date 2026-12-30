@@ -33,6 +33,7 @@
     <string name="dashboard_placeholder">Login berhasil. Halaman ini akan diganti sesuai peran pengguna.</string>
 
     <!-- Aksesibilitas -->
+    <string name="cd_back">Kembali</string>
     <string name="cd_hide_password">Sembunyikan password</string>
     <string name="cd_show_password">Tampilkan password</string>
 
