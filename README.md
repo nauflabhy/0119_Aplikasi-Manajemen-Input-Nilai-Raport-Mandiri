@@ -66,8 +66,8 @@ Proyek ini dikerjakan secara bertahap selama **8 Minggu** dengan target *milesto
   - [x] Integrasi Retrofit di Android: `RetrofitClient`, `ApiService`, DTO, dan `RemoteAuthRepository`
   - [x] Registrasi Guru dan Siswa tersambung ke backend; data tersimpan di tabel `guru` dan `siswa`, dengan pesan error per kolom dari server
   - [x] Login tersambung ke backend
-  - [ ] Penyimpanan token di DataStore ⏳
-  - [ ] Refresh token otomatis dan logout di aplikasi ⏳
-  - [ ] Dasbor berdasarkan peran (Guru/Siswa) ⏳
-  - [ ] Menyesuaikan backend dengan SRS bagian 3.5 (CRUDS Semester, Kelas, Siswa, dan Mata Pelajaran) ⏳
+  - [x] Penyimpanan token di DataStore ⏳
+  - [x] Refresh token otomatis dan logout di aplikasi ⏳
+  - [x] Dasbor berdasarkan peran (Guru/Siswa) ⏳
+  - [x] Menyesuaikan backend dengan SRS bagian 3.5 (CRUDS Semester, Kelas, Siswa, dan Mata Pelajaran) ⏳
      
